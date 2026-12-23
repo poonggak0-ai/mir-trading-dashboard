@@ -1,0 +1,13 @@
+# 주식·코인 모의투자 대시보드 (정적 · GitHub Pages)
+
+- 라이브 주소: https://poonggak0-ai.github.io/mir-trading-dashboard/
+- 비용 $0 · Render 무료 서버 슬립 없음 (정적 파일 즉시 로딩)
+- 가상 2,000만 원 모의투자(주식 1,000만 + 코인 1,000만) — 실계좌·실주문·API 키 없음
+
+## 전략
+- 주식: ① 현행 보수형 (MA60·MA200 + 6개월 모멘텀 + 강화방어③ + 급락가드)
+- 코인: ② 절충형 (MA20 30% 선진입 → MA60 100% · MA20 이탈 청산, 2026-12-24 전환)
+
+## 갱신
+- 이 페이지는 `work/trading-sim/build_dashboard_static.py --push` 로 자동 생성됩니다. (마지막 생성: 2026-12-24 06:55 KST)
+- 데이터 원본: `work/trading-sim/paper_status.md`, `portfolio.json`, `trades.csv`, `strategy_compare_5types.json`
