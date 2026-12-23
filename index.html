@@ -348,7 +348,7 @@ noscript .notice{display:block}
         var hide = (opts.hideCols || {})[i] || "";
         if (hide) cls.push(hide);
         var inner = esc(v);
-        if (/%$/.test(v)) {
+        if (/%$/.test(v) && /모멘텀|수익|대비|손익/.test(col)) {
           var n = num(v);
           if (n !== null) inner = '<span class="num ' + signClass(n) + '">' + esc(v) + "</span>";
         }

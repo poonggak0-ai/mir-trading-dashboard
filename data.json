@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated_at": "2026-12-24T06:55:50+09:00",
- "generated_label": "2026-12-24 06:55",
+ "generated_at": "2026-12-24T06:59:16+09:00",
+ "generated_label": "2026-12-24 06:59",
  "pages_url": "https://poonggak0-ai.github.io/mir-trading-dashboard/",
  "render_url": "https://shin-stock-swing.onrender.com",
  "source": {
@@ -220,6 +220,7 @@
   "cash": "10,000,000원",
   "equity": "10,000,000원",
   "position_count": 0,
+  "pending": "매도 없음 / 매수 없음 / 국면 축소 0원",
   "signal_summary": "BTC 국면 BEAR · 예약 주문 없음 — 현금 유지.",
   "quotes": [
    "2026-12-24 코인 ② 절충형으로 교체 — 아래 표·시그널은 교체 직전(2026-12-22 봉, 하이브리드 기준) 실행 결과입니다. 2026-12-24 09:10 정기 실행부터 절충형 기준으로 갱신됩니다.",
