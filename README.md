@@ -9,5 +9,6 @@
 - 코인: ② 절충형 (MA20 30% 선진입 → MA60 100% · MA20 이탈 청산, 2026-12-24 전환)
 
 ## 갱신
-- 이 페이지는 `work/trading-sim/build_dashboard_static.py --push` 로 자동 생성됩니다. (마지막 생성: 2026-12-24 09:34 KST)
+- 이 페이지는 `work/trading-sim/build_dashboard_static.py --push` 로 자동 생성됩니다. (마지막 생성: 2026-12-24 13:26 KST)
 - 데이터 원본: `work/trading-sim/paper_status.md`, `portfolio.json`, `trades.csv`, `strategy_compare_5types.json`
+- 보유 종목 섹션: 종목을 누르면 `symbols/<종목>.json`(일봉 종가·MA20/MA60·매매내역)을 불러와 차트·지표·일별 종가 표를 보여줍니다.
