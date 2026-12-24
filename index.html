@@ -272,6 +272,7 @@ body.modal-open{overflow:hidden}
   .modal-body{padding:12px 14px 20px}
 }
 .sm-quote{display:flex; flex-wrap:wrap; align-items:flex-end; gap:4px 12px}
+.sm-quote-tag{display:inline-flex; align-items:center; align-self:center; font-size:11px; font-weight:800; color:var(--muted); background:#f3f4f6; border:1px solid var(--line); border-radius:6px; padding:1px 6px; white-space:nowrap}
 .sm-now{font-size:clamp(22px,3.2vw,28px); font-weight:800; letter-spacing:-.03em; line-height:1.15}
 .sm-chg{font-size:14px; font-weight:700}
 .sm-asof{width:100%; font-size:12px; color:var(--muted)}
@@ -315,6 +316,55 @@ body.modal-open{overflow:hidden}
 .sm-trades table td.reason{white-space:normal; min-width:150px; line-height:1.45}
 .sm-foot{font-size:11.5px; color:var(--muted); margin-top:18px; line-height:1.6}
 
+/* ---------- 실시간 시세 배지 · 갱신 바 ---------- */
+.live-badge{display:inline-flex; align-items:center; gap:4px; font-size:10.5px; font-weight:800; padding:1px 7px; border-radius:999px; border:1px solid #b7e4dc; background:var(--ok-soft); color:var(--ok); white-space:nowrap; line-height:1.65; vertical-align:1px}
+.live-badge i{width:6px; height:6px; border-radius:50%; background:#059669; display:inline-block; flex:0 0 auto}
+.live-badge.live i{animation:livePulse 1.8s ease-in-out infinite}
+@keyframes livePulse{0%,100%{opacity:1} 50%{opacity:.25}}
+.live-badge.close{background:#f3f4f6; border-color:var(--line); color:var(--muted)}
+.live-badge.close i{background:#9ca3af}
+.live-badge.fail{background:#fff7e6; border-color:#f6d38b; color:#92400e}
+.live-badge.fail i{background:#d97706}
+.live-bar{display:flex; align-items:center; justify-content:space-between; gap:6px 10px; flex-wrap:wrap; margin:8px 0 2px}
+.live-meta{display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:11.5px; color:var(--muted); font-weight:600; line-height:1.5; min-width:0}
+.live-btn{display:inline-flex; align-items:center; gap:4px; flex:0 0 auto; border:1px solid var(--line); background:#fff; color:var(--ink2); border-radius:9px; padding:5px 10px; font-size:12px; font-weight:700; cursor:pointer; font-family:inherit; white-space:nowrap; line-height:1.3}
+.live-btn:hover{border-color:#b9c9ff; background:#f5f8ff}
+.live-btn:focus-visible{outline:3px solid #bfd1ff; outline-offset:1px}
+.live-btn[disabled]{opacity:.6; cursor:progress}
+
+/* 보유 카드 — 투자원금·매수평균가·현재가·평가금액·손익 비교 */
+.hi-pnl{display:flex; flex-direction:column; align-items:flex-end; line-height:1.25; margin-left:auto; text-align:right}
+.hi-pnl .k{font-size:10.5px; font-weight:700; color:var(--muted)}
+.hi-pnl b{font-size:17px; font-weight:800; letter-spacing:-.02em; font-variant-numeric:tabular-nums}
+.hi-pnl .p{font-size:12.5px; font-weight:800; font-variant-numeric:tabular-nums}
+.hi-kvs{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px 10px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--line)}
+.hi-kvs > div{min-width:0; display:flex; flex-direction:column; gap:1px}
+.hi-kvs .k{font-size:10.5px; font-weight:700; color:var(--muted); display:flex; align-items:center; gap:4px; flex-wrap:wrap; line-height:1.4}
+.hi-kvs .v{font-size:13px; font-weight:800; color:var(--ink); letter-spacing:-.01em; overflow-wrap:anywhere; line-height:1.35}
+.hi-kvs .s{font-size:10.5px; font-weight:700; line-height:1.3}
+.hi-kvs .v small{font-size:11px; font-weight:600; color:var(--muted)}
+@media (max-width:640px){ .hi-kvs{grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px 8px} .hi-kvs .v{font-size:12.5px} .hi-pnl b{font-size:15.5px} }
+
+/* ---------- 종목 상세 모달 최상단 — 보유 손익 요약 박스 ---------- */
+.sm-sum{margin:0 0 14px; border:1px solid #c7d7ff; border-radius:16px; padding:14px 16px 12px; background:linear-gradient(180deg,#f1f6ff 0%,#ffffff 72%); box-shadow:0 2px 12px rgba(29,78,216,.07)}
+.sm-sum.watch{border-color:var(--line); background:linear-gradient(180deg,#f7f9fc 0%,#ffffff 72%); box-shadow:none}
+.sms-head{display:flex; align-items:center; justify-content:space-between; gap:6px 10px; flex-wrap:wrap}
+.sms-title{font-size:13.5px; font-weight:800; color:var(--brand-ink); letter-spacing:-.01em}
+.sm-sum.watch .sms-title{color:var(--ink2)}
+.sms-chips{display:flex; align-items:center; gap:5px; flex-wrap:wrap}
+.sms-hero{display:flex; align-items:baseline; gap:2px 12px; flex-wrap:wrap; margin:8px 2px 10px}
+.sms-hero-k{font-size:11.5px; font-weight:700; color:var(--muted); width:100%}
+.sms-hero-v{font-size:clamp(26px,4.2vw,34px); font-weight:800; letter-spacing:-.03em; line-height:1.1; font-variant-numeric:tabular-nums}
+.sms-hero-p{font-size:clamp(16px,2.4vw,20px); font-weight:800; font-variant-numeric:tabular-nums}
+.sms-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+@media (max-width:640px){ .sms-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px} .sm-sum{padding:12px 12px 10px; margin-bottom:12px} }
+.sms-cell{background:#fff; border:1px solid var(--line2); border-radius:11px; padding:8px 10px; min-width:0}
+.sms-cell .k{font-size:11px; font-weight:700; color:var(--muted); display:flex; align-items:center; gap:4px; flex-wrap:wrap}
+.sms-cell .v{font-size:15.5px; font-weight:800; margin-top:2px; letter-spacing:-.01em; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; line-height:1.3}
+.sms-cell .d{font-size:10.5px; color:var(--muted); margin-top:2px; line-height:1.45; font-weight:600}
+@media (max-width:420px){ .sms-cell{padding:7px 8px} .sms-cell .v{font-size:13.5px} }
+.sms-note{margin-top:10px; padding-top:8px; border-top:1px dashed var(--line); font-size:11.5px; color:var(--muted); line-height:1.55}
+
 @media print{ .hero{background:#1e3a8a !important; -webkit-print-color-adjust:exact} .card,.kpi,.strat,.sig,figure.chart{box-shadow:none} }
 </style>
 </head>
@@ -342,7 +392,7 @@ body.modal-open{overflow:hidden}
   <section id="hold-sec" aria-label="보유 종목">
     <div class="sec-head">
       <h2>보유 종목</h2>
-      <span class="hint">종목을 누르면 차트 · 지표 · 일별 종가 상세가 열립니다</span>
+      <span class="hint">종목을 누르면 매수평균·현재가·평가손익 요약이 먼저 열리고, 차트 · 지표 · 일별 종가 상세가 이어집니다</span>
     </div>
     <div class="hold-grid" id="hold-grid"></div>
   </section>
@@ -529,6 +579,109 @@ body.modal-open{overflow:hidden}
     { k: "all", label: "전체", bars: 0 }
   ];
 
+  /* ---------------- 실시간 시세 (Upbit 공개 ticker · 실패 시 일봉 종가 기준 자동 폴백) ---------------- */
+  var LIVE_API = "https://api.upbit.com/v1/ticker";
+  var LIVE = { loading: false, status: "idle", at: null, err: null, manual: false };
+  var liveQuotes = {};
+
+  function kstClock(d){
+    if (!d) return "-";
+    try {
+      var parts = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).formatToParts(d);
+      var o = {};
+      parts.forEach(function(p){ o[p.type] = p.value; });
+      if (o.hour && o.minute) return o.hour + ":" + o.minute + ":" + (o.second || "00");
+    } catch (e) {}
+    function p2(n){ return (n < 10 ? "0" : "") + n; }
+    return p2(d.getHours()) + ":" + p2(d.getMinutes()) + ":" + p2(d.getSeconds());
+  }
+  function liveQuote(it){
+    if (!it || it.market !== "crypto") return null;
+    var q = liveQuotes[it.symbol];
+    return (q && isFinite(q.price) && q.price > 0) ? q : null;
+  }
+  function liveSymbols(){
+    var h = (DATA && DATA.holdings) || {};
+    var c = h.crypto || {};
+    var out = [];
+    (c.items || []).concat(c.watch || []).forEach(function(it){
+      if (it && it.symbol && out.indexOf(it.symbol) < 0) out.push(it.symbol);
+    });
+    if (!out.length) {
+      var cfg = (DATA && DATA.live && DATA.live.crypto && DATA.live.crypto.markets) || [];
+      out = cfg.slice();
+    }
+    return out;
+  }
+  function liveBadgeHtml(it){
+    var q = liveQuote(it);
+    if (q) return '<span class="live-badge live"><i></i>실시간</span>';
+    if (LIVE.status === "fail") return '<span class="live-badge fail"><i></i>일봉 종가 기준</span>';
+    return '<span class="live-badge close"><i></i>일봉 종가 기준</span>';
+  }
+  function liveMetaHtml(){
+    if (LIVE.status === "ok" && LIVE.at) {
+      return '<span class="live-badge live"><i></i>실시간</span><span>Upbit 공개 시세 · ' + esc(kstClock(LIVE.at)) + ' KST 조회</span>';
+    }
+    if (LIVE.status === "fail") {
+      return '<span class="live-badge fail"><i></i>일봉 종가 기준</span><span>실시간 시세 조회 실패 — 일봉 종가 기준으로 자동 표시</span>';
+    }
+    return '<span class="live-badge close"><i></i>일봉 종가 기준</span><span>Upbit 실시간 시세 조회 중…</span>';
+  }
+  function updateLiveUi(){
+    var meta = $("live-meta"), btn = $("live-refresh-btn");
+    if (meta) meta.innerHTML = liveMetaHtml();
+    if (btn) {
+      btn.disabled = !!LIVE.loading;
+      btn.textContent = LIVE.loading ? "↻ 조회 중…" : "↻ 실시간 시세 갱신";
+      btn.setAttribute("aria-busy", LIVE.loading ? "true" : "false");
+    }
+  }
+  function refreshLiveQuotes(manual){
+    if (LIVE.loading) return;
+    var syms = liveSymbols();
+    if (!syms.length) return;
+    LIVE.loading = true; LIVE.manual = !!manual;
+    updateLiveUi();
+    var url = LIVE_API + "?markets=" + encodeURIComponent(syms.join(","));
+    fetch(url, { cache: "no-store", mode: "cors" })
+      .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function(arr){
+        if (!arr || !arr.length) throw new Error("empty ticker response");
+        var now = new Date();
+        var got = 0;
+        arr.forEach(function(t){
+          if (!t || !t.market) return;
+          var p = Number(t.trade_price);
+          if (!isFinite(p) || p <= 0) return;
+          liveQuotes[t.market] = {
+            price: p,
+            prevClose: Number(t.prev_closing_price),
+            changePct: Number(t.signed_change_rate) * 100,
+            changePrice: Number(t.signed_change_price),
+            tradeAt: t.trade_timestamp ? new Date(Number(t.trade_timestamp)) : now,
+            at: now
+          };
+          got++;
+        });
+        if (!got) throw new Error("no usable quote");
+        LIVE.status = "ok"; LIVE.at = now; LIVE.err = null;
+      })
+      .catch(function(err){
+        /* 조용히 종가 기준으로 폴백 — 콘솔 오류·팝업 없음 */
+        liveQuotes = {};
+        LIVE.status = "fail"; LIVE.err = (err && err.message) || "fetch error";
+      })
+      .then(function(){
+        LIVE.loading = false;
+        var focusId = (document.activeElement && document.activeElement.id) || null;
+        if (DATA) renderHoldings(DATA);
+        if (!$("sym-modal").hidden && modal.item && modal.detail) renderSummary();
+        updateLiveUi();
+        if (focusId) { var f = $(focusId); if (f && f.focus) { try { f.focus(); } catch (e){} } }
+      });
+  }
+
   function fmtQty(q, market){
     if (q === null || q === undefined || !isFinite(q)) return "-";
     if (market === "crypto"){
@@ -551,28 +704,48 @@ body.modal-open{overflow:hidden}
     return '<span class="chip ' + (it.status_kind || "") + '">' + esc(it.status) + "</span>";
   }
 
-  function holdItemHtml(it){
+  function holdingView(it, ctx){
+    var q = liveQuote(it);
+    var qty = Number(it.qty) || 0;
+    var avg = (it.avg_price !== null && it.avg_price !== undefined) ? Number(it.avg_price) : null;
+    var cost = (it.cost_krw !== null && it.cost_krw !== undefined) ? Number(it.cost_krw) : ((avg || 0) * qty);
+    var closeEval = (it.eval_krw !== null && it.eval_krw !== undefined) ? Number(it.eval_krw) : Math.round((it.close || 0) * qty);
+    var price = q ? q.price : it.close;
+    var evalKrw = q ? Math.round(price * qty) : closeEval;
+    var pnlKrw = Math.round(evalKrw - cost);
+    var pnlPct = avg ? (price / avg - 1) * 100 : null;
+    var weight = it.weight_pct;
+    if (ctx && ctx.equityLive && it.held) weight = evalKrw / ctx.equityLive * 100;
+    return {
+      price: price, isLive: !!q, quote: q, avg: avg, qty: qty, cost: cost,
+      closeEval: closeEval, evalKrw: evalKrw, pnlKrw: pnlKrw, pnlPct: pnlPct,
+      changePct: q ? q.changePct : it.change_pct, weight: weight
+    };
+  }
+
+  function holdItemHtml(it, ctx){
     var market = it.market;
-    var pnlPart = "";
-    if (it.pnl_pct !== null && it.pnl_pct !== undefined) {
-      pnlPart = '<span class="num ' + signClass(it.pnl_pct) + '">' + esc(pct(it.pnl_pct)) + " · " + esc(signedWon(it.pnl_krw)) + "</span>";
-    }
+    var v = holdingView(it, ctx);
+    var badge = v.isLive ? ' <span class="live-badge live"><i></i>실시간</span>' : "";
     var tgt = "";
     if (it.target_weight_pct !== null && it.target_weight_pct !== undefined) {
-      tgt = ' <small class="muted">/ 목표 ' + Number(it.target_weight_pct).toFixed(1) + "%</small>";
+      tgt = ' <small>/ ' + Number(it.target_weight_pct).toFixed(1) + "%</small>";
     }
-    return '<button type="button" class="hold-item ' + market + '" data-sym="' + esc(it.symbol) + '">'
+    var cls = signClass(v.pnlKrw);
+    return '<button type="button" class="hold-item ' + market + '" data-sym="' + esc(it.symbol) + '" data-live="' + (v.isLive ? "1" : "0") + '">'
       + '<div class="hi-top">'
       + '<div class="hi-name"><b>' + esc(it.name) + '</b><span class="hi-code">' + esc(it.short) + "</span>" + statusChipHtml(it) + "</div>"
-      + '<div class="hi-val"><b class="num">' + esc(won(it.eval_krw)) + "</b>" + pnlPart + "</div>"
+      + '<div class="hi-pnl"><span class="k">평가손익</span><b class="num ' + cls + '">' + esc(signedWon(v.pnlKrw)) + '</b><span class="p num ' + cls + '">' + esc(pct(v.pnlPct)) + "</span></div>"
       + "</div>"
-      + '<div class="hi-grid">'
-      + '<span>매수평균 <b class="num">' + esc(won(it.avg_price)) + "</b></span>"
-      + '<span>현재가 <b class="num">' + esc(won(it.close)) + "</b> <small class=\"num " + signClass(it.change_pct) + '\">' + esc(pct(it.change_pct)) + "</small></span>"
-      + '<span>수량 <b class="num">' + esc(fmtQty(it.qty, market)) + "</b></span>"
-      + '<span>비중 <b class="num">' + (it.weight_pct !== null && it.weight_pct !== undefined ? Number(it.weight_pct).toFixed(1) + "%" : "-") + "</b>" + tgt + "</span>"
+      + '<div class="hi-kvs">'
+      + '<div><span class="k">투자원금</span><b class="v num">' + esc(won(v.cost)) + "</b></div>"
+      + '<div><span class="k">평가금액</span><b class="v num">' + esc(won(v.evalKrw)) + "</b></div>"
+      + '<div><span class="k">매수평균가</span><b class="v num">' + esc(won(v.avg)) + "</b></div>"
+      + '<div><span class="k">현재가' + badge + '</span><b class="v num">' + esc(won(v.price)) + '</b><span class="s num ' + signClass(v.changePct) + '">' + (v.isLive ? "전일대비 " : "전일 ") + esc(pct(v.changePct)) + "</span></div>"
+      + '<div><span class="k">보유 수량</span><b class="v num">' + esc(fmtQty(v.qty, market)) + "</b>" + (it.entry_date ? '<span class="s muted">진입 ' + esc(it.entry_date) + "</span>" : "") + "</div>"
+      + '<div><span class="k">비중 / 목표</span><b class="v num">' + (v.weight !== null && v.weight !== undefined ? Number(v.weight).toFixed(1) + "%" : "-") + tgt + "</b></div>"
       + "</div>"
-      + '<span class="hi-go">차트 · 일별 종가 보기 ›</span>'
+      + '<span class="hi-go">손익 요약 · 차트 · 일별 종가 보기 ›</span>'
       + "</button>";
   }
 
@@ -610,20 +783,37 @@ body.modal-open{overflow:hidden}
     var c = h.crypto || {}, s = h.stock || {};
     function reg(list){ (list || []).forEach(function(it){ holdingsIndex[it.symbol] = it; }); }
     reg(c.items); reg(c.watch); reg(s.items); reg(s.watch);
+    /* 온선 시세 재렌더 후에도 모달이 최신 종목 객체를 쓰도록 */
+    if (modal.item) { var curIt = holdingsIndex[modal.item.symbol]; if (curIt) modal.item = curIt; }
+
+    /* ---- 코인 슬리브 합계 (실시간 시세 반영 시 슬리브 평가금도 같이 이동) ---- */
+    var cBaseEval = 0, cLiveEval = 0;
+    (c.items || []).forEach(function(it){
+      var v = holdingView(it, null);
+      cBaseEval += v.closeEval;
+      cLiveEval += v.evalKrw;
+    });
+    var cCtx = {
+      investedEval: cLiveEval,
+      equityLive: (Number(c.equity) || 0) + (cLiveEval - cBaseEval),
+      isLive: cLiveEval !== cBaseEval
+    };
 
     /* ---- 코인 보유 카드 ---- */
     var cHtml = '<div class="hold-card crypto">'
       + '<div class="hold-head"><h3>🪙 코인 보유 종목</h3>'
-      + '<span class="hold-sum">' + (c.count || 0) + "종목 · 평가 " + esc(won(c.invested_eval)) + ' <span class="muted">/ 슬리브 ' + esc(won(c.equity)) + "</span></span></div>"
+      + '<span class="hold-sum">' + (c.count || 0) + "종목 · 평가 " + esc(won(c.count ? cCtx.investedEval : c.invested_eval)) + ' <span class="muted">/ 슬리브 ' + esc(won(c.count ? cCtx.equityLive : c.equity)) + "</span></span></div>"
+      + '<div class="live-bar"><span class="live-meta" id="live-meta">' + liveMetaHtml() + '</span>'
+      + '<button type="button" class="live-btn" id="live-refresh-btn" aria-label="Upbit 실시간 시세 갱신">' + (LIVE.loading ? "↻ 조회 중…" : "↻ 실시간 시세 갱신") + "</button></div>"
       + '<div class="hold-sub">② 절충형 · ' + esc(c.status_note || "") + "</div>";
     if (c.items && c.items.length) {
-      cHtml += '<div class="hold-list">' + c.items.map(holdItemHtml).join("") + "</div>";
+      cHtml += '<div class="hold-list">' + c.items.map(function(it){ return holdItemHtml(it, cCtx); }).join("") + "</div>";
     } else {
       cHtml += '<div class="empty">현재 보유 코인 없음 — 현금 ' + esc(won(c.cash)) + " 대기 중</div>";
     }
     if (c.watch && c.watch.length) {
       cHtml += '<div class="watch-head"><span>관찰 중 (비보유)</span><span class="muted" style="font-weight:500;font-size:11.5px">유니버스 ' + (c.universe_count || 0) + "종목</span></div>"
-        + '<div class="watch-list">' + c.watch.map(symRowHtml).join("") + "</div>";
+        + '<div class="watch-list">' + c.watch.map(function(it){ return symRowHtml(it); }).join("") + "</div>";
     }
     cHtml += "</div>";
 
@@ -633,17 +823,18 @@ body.modal-open{overflow:hidden}
       + '<span class="hold-sum">' + (s.count || 0) + "종목 · 평가 " + esc(won(s.invested_eval)) + ' <span class="muted">/ 슬리브 ' + esc(won(s.equity)) + "</span></span></div>"
       + '<div class="hold-sub">① 현행 보수형 · ' + (s.regime ? regimeChip(s.regime) : "") + " 투자한도 " + esc(s.cap || "-") + " · 현금 " + esc(won(s.cash)) + (s.defense_mode ? " · 방어 " + esc(s.defense_mode) : "") + "</div>";
     if (s.items && s.items.length) {
-      sHtml += '<div class="hold-list">' + s.items.map(holdItemHtml).join("") + "</div>";
+      sHtml += '<div class="hold-list">' + s.items.map(function(it){ return holdItemHtml(it, null); }).join("") + "</div>";
     } else {
       sHtml += '<div class="empty">' + esc(s.note || "현재 보유 종목 없음") + "</div>";
     }
     if (s.watch && s.watch.length) {
       sHtml += '<div class="watch-head"><span>감시 대상 종목 (전략 유니버스)</span><span class="muted" style="font-weight:500;font-size:11.5px">' + (s.universe_count || 0) + "종목 · MA60 진입선까지 거리</span></div>"
-        + '<div class="watch-list">' + s.watch.map(symRowHtml).join("") + "</div>";
+        + '<div class="watch-list">' + s.watch.map(function(it){ return symRowHtml(it); }).join("") + "</div>";
     }
     sHtml += "</div>";
 
     box.innerHTML = cHtml + sHtml;
+    updateLiveUi();
   }
 
   function openSymbol(item, triggerEl){
@@ -709,6 +900,92 @@ body.modal-open{overflow:hidden}
   }
   function metricHtml(label, valueHtml, desc){
     return '<div class="sm-metric"><div class="m-k">' + esc(label) + '</div><div class="m-v">' + valueHtml + "</div>" + (desc ? '<div class="m-d">' + desc + "</div>" : "") + "</div>";
+  }
+
+  /* ---------------- 모달 최상단 — 보유 손익 요약 박스 / 관망 요약 박스 ---------------- */
+  function summaryCell(labelHtml, valueHtml, descHtml){
+    return '<div class="sms-cell"><div class="k">' + labelHtml + '</div><div class="v">' + valueHtml + "</div>" + (descHtml ? '<div class="d">' + descHtml + "</div>" : "") + "</div>";
+  }
+
+  function modalHoldingView(item, detail, q, pos){
+    var lv = liveQuote(item);
+    var avg = (detail.avg_price !== null && detail.avg_price !== undefined) ? Number(detail.avg_price) : (pos && pos.avg_price ? Number(pos.avg_price) : null);
+    var qty = pos ? Number(pos.qty) : 0;
+    var cost = (pos && pos.cost_krw !== null && pos.cost_krw !== undefined) ? Number(pos.cost_krw) : ((avg || 0) * qty);
+    var price = lv ? lv.price : q.close;
+    var evalKrw = Math.round(price * qty);
+    var pnlKrw = Math.round(evalKrw - cost);
+    var pnlPct = avg ? (price / avg - 1) * 100 : null;
+    return {
+      isLive: !!lv, quote: lv, avg: avg, qty: qty, cost: cost, price: price,
+      evalKrw: evalKrw, pnlKrw: pnlKrw, pnlPct: pnlPct,
+      changePct: lv ? lv.changePct : q.changePct
+    };
+  }
+
+  function summaryHtml(item, detail, q, pos){
+    var isStock = item.market === "stock";
+    if (pos && pos.qty) {
+      /* ---- 보유 종목: 보유 손익 요약 박스 ---- */
+      var v = modalHoldingView(item, detail, q, pos);
+      var cls = signClass(v.pnlKrw);
+      var badge = v.isLive ? '<span class="live-badge live"><i></i>실시간</span>' : liveBadgeHtml(item);
+      var note;
+      if (v.isLive) {
+        note = "실시간 현재가는 Upbit 공개 시세 (" + esc(kstClock(v.quote.at)) + " KST 조회) · 차트·MA20/60·괴리율은 " + esc(detail.as_of) + " 일봉 종가 기준";
+      } else if (!isStock) {
+        note = "현재가·차트·MA20/60·괴리율은 모두 " + esc(detail.as_of) + " 일봉 종가 기준" + (LIVE.status === "fail" ? " (실시간 시세 조회 실패 → 종가 기준 자동 전환)" : "");
+      } else {
+        note = "현재가·차트·MA20/60·괴리율은 모두 " + esc(detail.as_of) + " 일봉 종가 기준 (주식은 일봉 종가 기준)";
+      }
+      var priceDesc = '<span class="num ' + signClass(v.changePct) + '">' + (v.isLive ? "전일대비 " : "전일 ") + esc(pct(v.changePct)) + "</span> · " + (v.isLive ? esc(kstClock(v.quote.at)) + " 조회" : "종가 " + esc(detail.as_of));
+      return '<div class="sm-sum held" id="sm-summary-box" data-live="' + (v.isLive ? "1" : "0") + '" data-basis="' + (v.isLive ? "live" : "close") + '" data-symbol="' + esc(item.symbol) + '">'
+        + '<div class="sms-head"><div class="sms-title">💰 보유 손익 요약</div><div class="sms-chips">' + statusChipHtml(item) + badge + "</div></div>"
+        + '<div class="sms-hero"><div class="sms-hero-k">평가손익</div>'
+        + '<span class="sms-hero-v num ' + cls + '" id="sms-pnl">' + esc(signedWon(v.pnlKrw)) + "</span>"
+        + '<span class="sms-hero-p num ' + cls + '" id="sms-pnl-pct">' + esc(pct(v.pnlPct)) + "</span></div>"
+        + '<div class="sms-grid">'
+        + summaryCell("매수평균가", '<span class="num">' + esc(won(v.avg)) + "</span>", "진입일 " + esc(pos.entry_date || "-"))
+        + summaryCell("현재가 " + badge, '<span class="num">' + esc(won(v.price)) + "</span>", priceDesc)
+        + summaryCell("보유 수량", '<span class="num">' + esc(fmtQty(v.qty, item.market)) + "</span>", "평가 기준 " + (v.isLive ? "실시간" : "일봉 종가"))
+        + summaryCell("투자원금 (매수금액)", '<span class="num">' + esc(won(v.cost)) + "</span>", "매수평균가 × 보유 수량")
+        + summaryCell("평가금액", '<span class="num">' + esc(won(v.evalKrw)) + "</span>", (v.isLive ? "실시간 현재가" : "종가") + " × 보유 수량")
+        + summaryCell("평가손익 · 수익률", '<span class="num ' + cls + '">' + esc(signedWon(v.pnlKrw)) + "</span>", '<span class="num ' + cls + '">' + esc(pct(v.pnlPct)) + "</span> · 평가금액 − 투자원금")
+        + "</div>"
+        + '<div class="sms-note">ℹ ' + note + "</div>"
+        + "</div>";
+    }
+
+    /* ---- 미보유(관망) 종목: 현재 상태 요약 박스 ---- */
+    var cur = q.close;
+    var ma60 = q.ma60;
+    var need = (ma60 && cur) ? (ma60 / cur - 1) * 100 : null;
+    var above = !!(ma60 && cur >= ma60);
+    var mom = (item.momentum_6m_pct !== null && item.momentum_6m_pct !== undefined) ? Number(item.momentum_6m_pct)
+      : (detail.close.length > 121 ? (cur / detail.close[detail.close.length - 121] - 1) * 100 : null);
+    var gap60 = (ma60 && cur) ? (cur / ma60 - 1) * 100 : null;
+    var gap200 = (q.ma200 && cur) ? (cur / q.ma200 - 1) * 100 : null;
+    var needHtml = (need === null) ? "-" : (above ? '<span class="num up">이미 MA60 위</span>' : '<span class="num up">+' + need.toFixed(1) + "% 필요</span>");
+    var stChips = statusChipHtml(item) + '<span class="live-badge close"><i></i>일봉 종가 기준</span>';
+    return '<div class="sm-sum watch" id="sm-summary-box" data-live="0" data-basis="close" data-symbol="' + esc(item.symbol) + '">'
+      + '<div class="sms-head"><div class="sms-title">📋 현재 상태: 관망(미보유)</div><div class="sms-chips">' + stChips + "</div></div>"
+      + '<div class="sms-grid">'
+      + summaryCell("현재가 (종가)", '<span class="num">' + esc(won(cur)) + '</span> <span class="num ' + signClass(q.changePct) + '" style="font-size:12px">' + esc(pct(q.changePct)) + "</span>", "기준일 " + esc(detail.as_of) + " 종가")
+      + summaryCell(isStock ? "MA60 진입선" : "MA60", '<span class="num">' + esc(won(ma60)) + "</span>", "괴리율 " + pctSpan(gap60, 2))
+      + summaryCell("진입까지", needHtml, above ? "종가가 MA60 위 — 진입 조건 충족" : "MA60 ÷ 현재가 − 1")
+      + summaryCell("6개월 모멘텀", '<span class="num ' + signClass(mom) + '">' + esc(pct(mom, 1)) + "</span>", "MA200 " + esc(won(q.ma200)) + " · 괴리율 " + pctSpan(gap200, 2))
+      + "</div>"
+      + '<div class="sms-note">ℹ 현재가·MA60·모멘텀은 모두 ' + esc(detail.as_of) + " 일봉 종가 기준" + (isStock ? " · 주식은 실시간 시세 없이 매일 09:10 KST 일봉 종가로 점검합니다" : "") + "</div>"
+      + "</div>";
+  }
+
+  function renderSummary(){
+    var box = $("sm-summary");
+    if (!box) return;
+    var item = modal.item, detail = modal.detail;
+    if (!item || !detail) { box.innerHTML = ""; return; }
+    var q = detailNow(detail);
+    box.innerHTML = summaryHtml(item, detail, q, detail.position || null);
   }
 
   function renderMetrics(){
@@ -829,7 +1106,9 @@ body.modal-open{overflow:hidden}
     chipsStr.push(chip(item.market === "crypto" ? "일봉 " + q.n + "일 · Upbit" : "일봉 " + q.n + "일 · Yahoo Finance", ""));
 
     var html = ""
+      + '<div class="sm-summary" id="sm-summary"></div>'
       + '<div class="sm-quote">'
+      + '<span class="sm-quote-tag">일봉 종가</span>'
       + '<span class="sm-now num">' + esc(won(q.close)) + "</span>"
       + '<span class="sm-chg num ' + signClass(q.changePct) + '">' + (q.change !== null ? esc(signedWon(q.change)) + " (" + esc(pct(q.changePct)) + ")" : "-") + "</span>"
       + '<span class="sm-asof">기준일 ' + esc(detail.as_of) + " 종가" + (q.prev !== null ? " · 전일 종가 " + esc(won(q.prev)) : "") + " · 지표는 일봉 종가 기준</span>"
@@ -858,6 +1137,7 @@ body.modal-open{overflow:hidden}
       + '<div class="sm-foot">가상 모의투자 기록입니다. 가격은 공개 시세 일봉 종가(기준일 ' + esc(detail.as_of) + ")이며 실계좌·실주문과 무관합니다. · 데이터 생성 " + esc((DATA && DATA.generated_label) || "-") + " KST</div>";
 
     $("sm-body").innerHTML = html;
+    renderSummary();
 
     Array.prototype.forEach.call($("sm-body").querySelectorAll(".seg button"), function(b){
       b.addEventListener("click", function(){
@@ -1025,6 +1305,8 @@ body.modal-open{overflow:hidden}
     var grid = $("hold-grid");
     if (!grid) return;
     grid.addEventListener("click", function(e){
+      var btn = (e.target && e.target.closest) ? e.target.closest("#live-refresh-btn") : null;
+      if (btn) { refreshLiveQuotes(true); return; }
       var el = (e.target && e.target.closest) ? e.target.closest("[data-sym]") : null;
       if (!el) return;
       var it = holdingsIndex[el.getAttribute("data-sym")];
@@ -1346,6 +1628,7 @@ body.modal-open{overflow:hidden}
         renderKpi(d);
         renderHoldings(d);
         bindHoldings();
+        refreshLiveQuotes(false);
         renderStrategies(d);
         renderSignals(d);
         renderCompare(d);

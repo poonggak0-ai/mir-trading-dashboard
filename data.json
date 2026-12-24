@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated_at": "2026-12-24T13:26:06+09:00",
- "generated_label": "2026-12-24 13:26",
+ "generated_at": "2026-12-24T13:46:36+09:00",
+ "generated_label": "2026-12-24 13:46",
  "pages_url": "https://poonggak0-ai.github.io/mir-trading-dashboard/",
  "render_url": "https://shin-stock-swing.onrender.com",
  "source": {
@@ -951,11 +951,24 @@
  },
  "holdings": {
   "as_of": "2026-12-23",
-  "generated_at": "2026-12-24T13:26:06+09:00",
+  "generated_at": "2026-12-24T13:46:36+09:00",
+  "live": {
+   "provider": "Upbit",
+   "endpoint": "https://api.upbit.com/v1/ticker",
+   "crypto": {
+    "markets": [
+     "KRW-BTC",
+     "KRW-ETH"
+    ]
+   },
+   "price_basis": "close"
+  },
   "crypto": {
    "equity": 9949329,
    "cash": 7000225,
    "invested_eval": 2947967,
+   "invested_cost": 2999775,
+   "unrealized_pnl": -51808,
    "count": 2,
    "universe_count": 2,
    "items": [
@@ -988,13 +1001,14 @@
      "target_weight_pct": 15.0,
      "qty": 0.0231375,
      "avg_price": 64829829.83,
-     "cost_krw": 1500000.0,
+     "cost_krw": 1500000,
      "entry_date": "2026-12-23",
      "eval_krw": 1474807,
      "pnl_krw": -25193,
      "pnl_pct": -1.68,
      "weight_pct": 14.82,
-     "held": true
+     "held": true,
+     "price_basis": "close"
     },
     {
      "symbol": "KRW-ETH",
@@ -1025,13 +1039,14 @@
      "target_weight_pct": 15.0,
      "qty": 0.71756476,
      "avg_price": 2090090.09,
-     "cost_krw": 1499775.0,
+     "cost_krw": 1499775,
      "entry_date": "2026-12-23",
      "eval_krw": 1473160,
      "pnl_krw": -26615,
      "pnl_pct": -1.775,
      "weight_pct": 14.81,
-     "held": true
+     "held": true,
+     "price_basis": "close"
     }
    ],
    "watch": [],
@@ -1042,6 +1057,8 @@
    "equity": 10000000,
    "cash": 10000000,
    "invested_eval": 0,
+   "invested_cost": 0,
+   "unrealized_pnl": 0,
    "count": 0,
    "universe_count": 8,
    "items": [],
