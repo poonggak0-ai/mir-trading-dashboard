@@ -579,9 +579,13 @@ body.modal-open{overflow:hidden}
     { k: "all", label: "전체", bars: 0 }
   ];
 
-  /* ---------------- 실시간 시세 (Upbit 공개 ticker · 실패 시 일봉 종가 기준 자동 폴백) ---------------- */
-  var LIVE_API = "https://api.upbit.com/v1/ticker";
-  var LIVE = { loading: false, status: "idle", at: null, err: null, manual: false };
+  /* ---------------- 실시간 시세 (Upbit 공개 ticker 우선 → 10초 제한/실패 시 Bithumb 공개 ticker → 실패 시 일봉 종가 기준 자동 폴백) ---------------- */
+  var LIVE_UPBIT_API = "https://api.upbit.com/v1/ticker";
+  var LIVE_BITHUMB_API = "https://api.bithumb.com/public/ticker";
+  /* Upbit은 Origin 헤더가 있는 브라우저 요청을 10초당 1회로 제한(429) → 그 사이 갱신은 Bithumb 공개 시세로 대체 */
+  var LIVE_UPBIT_MIN_MS = 10500;
+  var LIVE_COOLDOWN_KEY = "mir_trading_live_upbit_at";
+  var LIVE = { loading: false, status: "idle", at: null, err: null, provider: null, manual: false };
   var liveQuotes = {};
 
   function kstClock(d){
@@ -619,14 +623,81 @@ body.modal-open{overflow:hidden}
     if (LIVE.status === "fail") return '<span class="live-badge fail"><i></i>일봉 종가 기준</span>';
     return '<span class="live-badge close"><i></i>일봉 종가 기준</span>';
   }
+  function upbitCooldownLeftMs(){
+    try {
+      var last = Number(window.localStorage.getItem(LIVE_COOLDOWN_KEY) || 0);
+      var left = LIVE_UPBIT_MIN_MS - (Date.now() - last);
+      return (isFinite(left) && left > 0) ? left : 0;
+    } catch (e) { return 0; }
+  }
+  function markUpbitAttempt(){
+    try { window.localStorage.setItem(LIVE_COOLDOWN_KEY, String(Date.now())); } catch (e) {}
+  }
+  function fetchUpbitQuotes(syms){
+    markUpbitAttempt();
+    return fetch(LIVE_UPBIT_API + "?markets=" + encodeURIComponent(syms.join(",")), { cache: "no-store", mode: "cors" })
+      .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function(arr){
+        if (!arr || !arr.length) throw new Error("empty ticker response");
+        var now = new Date();
+        var out = {};
+        arr.forEach(function(t){
+          if (!t || !t.market) return;
+          var p = Number(t.trade_price);
+          if (!isFinite(p) || p <= 0) return;
+          out[t.market] = {
+            price: p,
+            prevClose: Number(t.prev_closing_price),
+            changePct: Number(t.signed_change_rate) * 100,
+            changePrice: Number(t.signed_change_price),
+            tradeAt: t.trade_timestamp ? new Date(Number(t.trade_timestamp)) : now,
+            at: now, provider: "Upbit"
+          };
+        });
+        for (var i = 0; i < syms.length; i++) if (!out[syms[i]]) throw new Error("incomplete upbit quote");
+        return out;
+      });
+  }
+  function fetchBithumbQuotes(syms){
+    var tasks = syms.map(function(sym){
+      var parts = String(sym).split("-");
+      var pair = (parts.length === 2) ? (parts[1] + "_" + parts[0]) : sym;
+      return fetch(LIVE_BITHUMB_API + "/" + encodeURIComponent(pair), { cache: "no-store", mode: "cors" })
+        .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function(j){
+          if (!j || String(j.status) !== "0000" || !j.data) throw new Error("bithumb error");
+          var d = j.data;
+          var p = Number(d.closing_price);
+          if (!isFinite(p) || p <= 0) throw new Error("bad bithumb price");
+          var now = new Date();
+          return { sym: sym, quote: {
+            price: p,
+            prevClose: Number(d.prev_closing_price),
+            changePct: Number(d.fluctate_rate_24H),
+            changePrice: Number(d.fluctate_24H),
+            tradeAt: d.date ? new Date(Number(d.date)) : now,
+            at: now, provider: "Bithumb"
+          }};
+        });
+    });
+    return Promise.all(tasks).then(function(list){
+      if (!list.length) throw new Error("no bithumb quotes");
+      var out = {};
+      list.forEach(function(x){ out[x.sym] = x.quote; });
+      for (var i = 0; i < syms.length; i++) if (!out[syms[i]]) throw new Error("incomplete bithumb quote");
+      return out;
+    });
+  }
   function liveMetaHtml(){
     if (LIVE.status === "ok" && LIVE.at) {
-      return '<span class="live-badge live"><i></i>실시간</span><span>Upbit 공개 시세 · ' + esc(kstClock(LIVE.at)) + ' KST 조회</span>';
+      var prov = LIVE.provider || "Upbit";
+      var tip = prov === "Bithumb" ? "Upbit은 브라우저 요청 10초당 1회 제한 → Bithumb 공개 시세로 대체" : "Upbit 공개 시세";
+      return '<span class="live-badge live"><i></i>실시간</span><span title="' + esc(tip) + '">' + esc(prov) + ' 공개 시세 · ' + esc(kstClock(LIVE.at)) + ' KST 조회</span>';
     }
     if (LIVE.status === "fail") {
       return '<span class="live-badge fail"><i></i>일봉 종가 기준</span><span>실시간 시세 조회 실패 — 일봉 종가 기준으로 자동 표시</span>';
     }
-    return '<span class="live-badge close"><i></i>일봉 종가 기준</span><span>Upbit 실시간 시세 조회 중…</span>';
+    return '<span class="live-badge close"><i></i>일봉 종가 기준</span><span>실시간 시세 조회 중…</span>';
   }
   function updateLiveUi(){
     var meta = $("live-meta"), btn = $("live-refresh-btn");
@@ -643,34 +714,24 @@ body.modal-open{overflow:hidden}
     if (!syms.length) return;
     LIVE.loading = true; LIVE.manual = !!manual;
     updateLiveUi();
-    var url = LIVE_API + "?markets=" + encodeURIComponent(syms.join(","));
-    fetch(url, { cache: "no-store", mode: "cors" })
-      .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(function(arr){
-        if (!arr || !arr.length) throw new Error("empty ticker response");
-        var now = new Date();
-        var got = 0;
-        arr.forEach(function(t){
-          if (!t || !t.market) return;
-          var p = Number(t.trade_price);
-          if (!isFinite(p) || p <= 0) return;
-          liveQuotes[t.market] = {
-            price: p,
-            prevClose: Number(t.prev_closing_price),
-            changePct: Number(t.signed_change_rate) * 100,
-            changePrice: Number(t.signed_change_price),
-            tradeAt: t.trade_timestamp ? new Date(Number(t.trade_timestamp)) : now,
-            at: now
-          };
-          got++;
-        });
-        if (!got) throw new Error("no usable quote");
-        LIVE.status = "ok"; LIVE.at = now; LIVE.err = null;
+    var p;
+    if (upbitCooldownLeftMs() <= 0) {
+      /* 1순위 Upbit 공개 ticker → 실패(429 등) 시 Bithumb 공개 ticker */
+      p = fetchUpbitQuotes(syms).then(function(q){ return { quotes: q, provider: "Upbit" }; })
+        .catch(function(){ return fetchBithumbQuotes(syms).then(function(q){ return { quotes: q, provider: "Bithumb" }; }); });
+    } else {
+      /* Upbit 10초 제한 중 → Bithumb 공개 시세로 실시간 갱신 */
+      p = fetchBithumbQuotes(syms).then(function(q){ return { quotes: q, provider: "Bithumb" }; });
+    }
+    p.then(function(res){
+        liveQuotes = res.quotes;
+        var first = res.quotes[syms[0]];
+        LIVE.status = "ok"; LIVE.at = (first && first.at) || new Date(); LIVE.provider = res.provider; LIVE.err = null;
       })
       .catch(function(err){
-        /* 조용히 종가 기준으로 폴백 — 콘솔 오류·팝업 없음 */
+        /* 모든 공개 시세 경로 실패 → 조용히 일봉 종가 기준으로 폴백 (팝업·예외 없음) */
         liveQuotes = {};
-        LIVE.status = "fail"; LIVE.err = (err && err.message) || "fetch error";
+        LIVE.status = "fail"; LIVE.provider = null; LIVE.err = (err && err.message) || "fetch error";
       })
       .then(function(){
         LIVE.loading = false;
@@ -932,7 +993,7 @@ body.modal-open{overflow:hidden}
       var badge = v.isLive ? '<span class="live-badge live"><i></i>실시간</span>' : liveBadgeHtml(item);
       var note;
       if (v.isLive) {
-        note = "실시간 현재가는 Upbit 공개 시세 (" + esc(kstClock(v.quote.at)) + " KST 조회) · 차트·MA20/60·괴리율은 " + esc(detail.as_of) + " 일봉 종가 기준";
+        note = "실시간 현재가는 " + esc((v.quote && v.quote.provider) || LIVE.provider || "공개") + " 공개 시세 (" + esc(kstClock(v.quote.at)) + " KST 조회) · 차트·MA20/60·괴리율은 " + esc(detail.as_of) + " 일봉 종가 기준";
       } else if (!isStock) {
         note = "현재가·차트·MA20/60·괴리율은 모두 " + esc(detail.as_of) + " 일봉 종가 기준" + (LIVE.status === "fail" ? " (실시간 시세 조회 실패 → 종가 기준 자동 전환)" : "");
       } else {
