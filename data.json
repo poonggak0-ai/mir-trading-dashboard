@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2027-01-01T09:19:18+09:00",
+ "generated_at": "2027-01-01T09:19:50+09:00",
  "generated_label": "2027-01-01 09:19",
  "pages_url": "https://poonggak0-ai.github.io/mir-trading-dashboard/",
  "render_url": "https://shin-stock-swing.onrender.com",
@@ -974,7 +974,7 @@
  },
  "holdings": {
   "as_of": "2027-01-01",
-  "generated_at": "2027-01-01T09:19:18+09:00",
+  "generated_at": "2027-01-01T09:19:50+09:00",
   "live": {
    "provider": "Upbit",
    "endpoint": "https://api.upbit.com/v1/ticker",
